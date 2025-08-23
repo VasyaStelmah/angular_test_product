@@ -1,0 +1,50 @@
+<app-base-layout>
+    <form class="form p-3" [formGroup]="cardForm" (ngSubmit)="onSubmit()">
+        <h2>{{card ? 'Update card' : 'Create card'}}</h2>
+
+        <div class="form-group">
+            <label for="Title">Title</label>
+            <input type="text" class="form-control" id="Title" formControlName="title">
+            @if (title?.invalid && (title?.dirty || title?.touched)) {
+            <div class="alert alert-danger">
+                @if (title?.hasError('required')) {
+                <div>
+                    Title is required.
+                </div>
+                }
+                @if (title?.hasError('maxlength')) {
+                <div>
+                    Max length is {{DEFAULT_CARD_FORM.TITLE_MAX_LENGTH}}.
+                </div>
+                }
+            </div>
+            }
+        </div>
+
+        <div class="form-group">
+            <label for="Description">Description</label>
+            <input type="text" class="form-control" id="Description" formControlName="description">
+            @if (description?.invalid && (description?.dirty || description?.touched)) {
+            <div class="alert alert-danger">
+                @if (description?.hasError('required')) {
+                <div>
+                    Description is required.
+                </div>
+                }
+                @if (description?.hasError('minlength')) {
+                <div>
+                    Min length is {{DEFAULT_CARD_FORM.DESCRIPTION_MIN_LENGTH}}.
+                </div>
+                }
+                @if (description?.hasError('maxlength')) {
+                <div>
+                    Max length is {{DEFAULT_CARD_FORM.DESCRIPTION_MAX_LENGTH}}.
+                </div>
+                }
+            </div>
+            }
+        </div>
+
+        <button type="submit" class="btn btn-primary" [disabled]="cardForm.invalid">Submit</button>
+    </form>
+</app-base-layout>
