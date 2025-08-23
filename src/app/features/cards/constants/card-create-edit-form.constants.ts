@@ -1,0 +1,9 @@
+export enum DEFAULT_CARD_FORM {
+    TITLE_MAX_LENGTH = 15,
+    DESCRIPTION_MIN_LENGTH = 10,
+    DESCRIPTION_MAX_LENGTH = 100,
+}
+
+export enum CARDS_ROUTE_DATA_PARAMS {
+    CARD = "card"
+}
