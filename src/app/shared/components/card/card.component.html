@@ -1,0 +1,17 @@
+<div class="card" style="width: 18rem;">
+  <img class="card-img-top" [src]="srcImage()" alt="Card image cap">
+  <div class="card-body">
+
+    <div class="d-flex justify-content-center">
+      <h5 class="card-title">{{title()}}</h5>
+    </div>
+    
+    <p class="card-text">{{description()}}</p>
+    
+    <div class="d-flex justify-content-center">
+      <a [routerLink]="['/app/cards/', id()]" class="btn btn-primary">Update card</a>
+    </div>
+    
+  </div>
+</div>
+
